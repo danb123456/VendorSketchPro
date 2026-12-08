@@ -262,9 +262,9 @@ export default function Export({
         type: "application/json",
       });
     else {
-      const { jsPDF } = await import("jspdf"),
+      const { createReportPdf } = await import("../lib/reportPdf"),
         canvas = await reportCanvas(plan),
-        doc = new jsPDF({ unit: "mm", format: "a4" }),
+        doc = createReportPdf(),
         pageHeight = Math.floor((canvas.width * 277) / 190);
       for (let y = 0, index = 0; y < canvas.height; y += pageHeight, index++) {
         if (index) doc.addPage();
